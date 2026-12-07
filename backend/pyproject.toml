@@ -1,0 +1,31 @@
+[project]
+name = "xpulse-backend"
+version = "0.1.0"
+description = "XPulse API"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+]
+
+[project.optional-dependencies]
+# Tools only needed while developing, not when running the app
+dev = [
+    "pytest",
+    "httpx",   # FastAPI's TestClient uses it to make requests in tests
+    "ruff",    # linter and formatter
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]   # lets tests write "from app.main import app"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# E/F: basic errors, I: import order, B: common bug patterns
+select = ["E", "F", "I", "B"]
