@@ -6,6 +6,9 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi",
     "uvicorn[standard]",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]",     # Postgres driver (version 3)
+    "pydantic-settings",   # reads and validates .env
 ]
 
 [project.optional-dependencies]
