@@ -19,6 +19,7 @@ dev = [
     "pytest",
     "httpx",   # FastAPI's TestClient uses it to make requests in tests
     "ruff",    # linter and formatter
+    "testcontainers[postgres]",  # throwaway Postgres in Docker for tests
 ]
 
 [tool.setuptools.packages.find]
