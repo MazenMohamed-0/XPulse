@@ -10,6 +10,7 @@ dependencies = [
     "psycopg[binary]",     # Postgres driver (version 3)
     "pydantic-settings",   # reads and validates .env
     "alembic",             # database migrations
+    "pyjwt[crypto]",       # checks login tokens; "crypto" adds ES256 support
 ]
 
 [project.optional-dependencies]
