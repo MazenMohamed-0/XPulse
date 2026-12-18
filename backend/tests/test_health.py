@@ -15,4 +15,4 @@ def test_health_returns_404():
     response = client.get("/api/v1/does-not-exist")
 
     assert response.status_code == 404
-    assert response.json() == {"detail": "Not Found"}
+    assert response.json() == {"code": "not_found", "message": "Not found."}

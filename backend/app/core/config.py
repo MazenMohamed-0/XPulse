@@ -17,6 +17,11 @@ class Settings(BaseSettings):
     database_url: SecretStr
     supabase_url: str
 
+    @property
+    def auth_url(self) -> str:
+        """Supabase Auth's address. It is also the "issuer" written in every token."""
+        return f"{self.supabase_url.rstrip('/')}/auth/v1"
+
 
 @lru_cache
 def get_settings() -> Settings:
