@@ -1,0 +1,43 @@
+/* Starting point for every screen. Uses only the tokens. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Desktop: one centered phone-width column. There is no separate desktop design. */
+#root {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+/* Sizes from the mockups: 15px screen titles, 13px card titles. */
+h1 {
+  font-size: 15px;
+}
+
+h2,
+h3 {
+  font-size: 13px;
+}

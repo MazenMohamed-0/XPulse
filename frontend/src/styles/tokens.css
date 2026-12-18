@@ -1,0 +1,49 @@
+/* Design tokens from docs/DESIGN.md. This is the only file that may contain hex colors.
+   Components use var(--name) and never type a color themselves. */
+
+:root {
+  /* Light theme (the default) */
+  --bg: #f4e9d2;
+  --panel: #fff8e7;
+  --ink: #2b2340;
+  --muted: #6b6082;
+  --primary: #4f46c8;
+  --onprimary: #ffffff;
+  --gold: #f2b632;
+  --green: #2e9e55;
+  --red: #c73a33;
+  --track: #dccda8;
+
+  /* Text on gold is always this dark color, in both themes. */
+  --on-gold: #2b2340;
+
+  /* Shape: thick borders, square corners, a hard shadow with no blur. */
+  --border-width: 3px;
+  --border: var(--border-width) solid var(--ink);
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-small: 3px 3px 0 var(--ink);
+
+  /* Smallest height of anything you can tap. */
+  --touch-min: 44px;
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+/* The theme code sets data-theme="dark" on <html>. Only the colors change. */
+:root[data-theme='dark'] {
+  --bg: #1b1530;
+  --panel: #2a2145;
+  --ink: #f4e9d2;
+  --muted: #b3a8cc;
+  --primary: #8c7bff;
+  --onprimary: #1b1530;
+  --gold: #ffd25a;
+  --green: #5fd27f;
+  --red: #ff7a70;
+  --track: #3b3160;
+
+  color-scheme: dark;
+}

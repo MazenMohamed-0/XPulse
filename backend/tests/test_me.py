@@ -72,7 +72,7 @@ def test_server_refuses_to_start_without_settings(monkeypatch):
         pass
 
 
-def test_call_same_token_twice(client):
+def test_second_request_reuses_the_profile(client):
     duplicate_token = make_token()
 
     first_response = get_me(client, duplicate_token)
