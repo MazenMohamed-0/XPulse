@@ -1,0 +1,50 @@
+/* Shared by every variant: pixel font, thick border, hard shadow, square corners. */
+.button {
+  min-height: var(--touch-min);
+  padding: 0 16px;
+  border: var(--border);
+  border-radius: 0;
+  box-shadow: var(--shadow-small);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+/* Main action: gold, with dark text in both themes. */
+.primary {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+/* Secondary action: a panel with a border. */
+.secondary {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+/* Least important: only a pixel label. */
+.text {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--primary);
+}
+
+/* Pressed: the button sinks into its shadow. */
+.button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Keyboard users need to see where they are. */
+.button:focus-visible {
+  outline: var(--border-width) solid var(--primary);
+  outline-offset: 3px;
+}

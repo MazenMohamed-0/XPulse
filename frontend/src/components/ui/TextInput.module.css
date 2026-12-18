@@ -1,0 +1,42 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Labels use the pixel font (docs/DESIGN.md). */
+.label {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.input {
+  min-height: var(--touch-min);
+  padding: 0 12px;
+  border: var(--border);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--ink);
+  /* 16px stops iPhones from zooming the page when the field is tapped. */
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+.input:focus-visible {
+  outline: var(--border-width) solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* A wrong field gets a red border. The message below is the real signal,
+   because color alone is never enough. */
+.input[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+.error {
+  margin: 0;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+}
